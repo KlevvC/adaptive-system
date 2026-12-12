@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant M as Main
+  participant E as AdaptiveEngine
+  participant Mo as Monitor
+  participant S as StrategySelector
+  participant P as Strategy (plugin)
+  participant R as LogRepository
+  M->>E: process(document)
+  E->>Mo: snapshot(size)
+  Mo-->>E: Context
+  E->>S: select(Context, disponibles)
+  S-->>E: Decision(id, razon)
+  E->>P: execute(document)
+  P-->>E: Result
+  E->>Mo: record(latencia, ok)
+  E->>R: save(ExecutionLog)
+  E-->>M: Result

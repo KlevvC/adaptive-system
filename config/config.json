@@ -1,0 +1,12 @@
+{
+  "plugins": [
+    "edu.adaptive.javaplugins.FastStrategy",
+    "edu.adaptive.javaplugins.SafeStrategy",
+    "edu.adaptive.scalaplugins.PreciseStrategy"
+  ],
+  "window": 5,
+  "errorThreshold": 0.2,
+  "latencyThresholdMs": 500,
+  "sizeThresholdBytes": 200000,
+  "defaultStrategy": "precise"
+}

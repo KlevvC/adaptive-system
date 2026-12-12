@@ -1,0 +1,10 @@
+PROJECT_NAME           = "Procesador de documentos adaptativo"
+OUTPUT_DIRECTORY       = docs/doxygen
+INPUT                  = plugin-api domain adaptive-core plugins-java plugins-scala persistence launcher
+FILE_PATTERNS          = *.java *.scala
+EXTENSION_MAPPING      = scala=Java
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO

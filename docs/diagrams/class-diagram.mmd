@@ -1,0 +1,28 @@
+classDiagram
+  class Strategy~I,O~ { <<interface>> +id() String +supports(Context) boolean +execute(I) Result~O~ }
+  class FastStrategy
+  class SafeStrategy
+  class PreciseStrategy { <<Scala>> }
+  Strategy <|.. FastStrategy
+  Strategy <|.. SafeStrategy
+  Strategy <|.. PreciseStrategy
+  class Rule { <<interface>> +name() String +evaluate(Context) Optional~String~ }
+  class AbstractRule { <<abstract>> #applies(Context) boolean }
+  class ErrorRateRule
+  class LatencyRule
+  Rule <|.. AbstractRule
+  AbstractRule <|-- ErrorRateRule
+  AbstractRule <|-- LatencyRule
+  class AdaptiveEngine { +process(Document, boolean) Result~Summary~ }
+  class Monitor { +record(long, boolean) +snapshot(long, boolean) Context }
+  class StrategySelector { +select(Context, Set) Decision }
+  class PluginLoader { +load(List) Map }
+  class LogRepository { <<interface>> }
+  class JdbcLogRepository
+  LogRepository <|.. JdbcLogRepository
+  AdaptiveEngine *-- Monitor
+  AdaptiveEngine *-- StrategySelector
+  AdaptiveEngine o-- Strategy
+  AdaptiveEngine --> LogRepository
+  StrategySelector o-- Rule
+  PluginLoader ..> Strategy : Reflection
