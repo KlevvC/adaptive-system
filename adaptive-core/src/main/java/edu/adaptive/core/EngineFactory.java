@@ -7,11 +7,21 @@ public final class EngineFactory {
     private EngineFactory() { }
 
     public static AdaptiveEngine create(AppConfig cfg, LogRepository repo) {
-        var plugins = new PluginLoader().load(cfg.plugins);
+        var plugins = new PluginLoader().load(cfg.getPlugins());
+
         List<Rule> rules = List.of(
-            new ErrorRateRule(cfg.errorThreshold),
-            new LatencyRule(cfg.latencyThresholdMs, cfg.sizeThresholdBytes));
-        return new AdaptiveEngine(plugins, new Monitor(cfg.window),
-            new StrategySelector(rules, cfg.defaultStrategy), repo);
+            new ErrorRateRule(cfg.getErrorThreshold()),
+            new LatencyRule(
+                cfg.getLatencyThresholdMs(),
+                cfg.getSizeThresholdBytes()
+            )
+        );
+
+        return new AdaptiveEngine(
+            plugins,
+            new Monitor(cfg.getWindow()),
+            new StrategySelector(rules, cfg.getDefaultStrategy()),
+            repo
+        );
     }
 }
